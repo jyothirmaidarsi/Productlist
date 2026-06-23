@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Store</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            margin: 0;
+            text-align: center;
+        }
+
+        header{
+            background: #4f46e5;
+            color: white;
+            padding: 20px;
+        }
+
+        .search-box{
+            margin: 20px;
+        }
+
+        .search-box input{
+            width: 300px;
+            padding: 10px;
+            border: 2px solid #4f46e5;
+            border-radius: 5px;
+        }
+
+        .search-box button{
+            padding: 10px 15px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .categories{
+            margin: 20px;
+        }
+
+        .categories button{
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .beauty{ background: #ff4d6d; }
+        .fragrances{ background: #00b894; }
+        .furniture{ background: #fdcb6e; color:black; }
+        .groceries{ background: #0984e3; }
+
+        #products{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product{
+            background: white;
+            width: 220px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .product img{
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product h3{
+            color: #333;
+        }
+
+        .price{
+            color: #e63946;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My Product Store</h1>
+</header>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search products">
+    <button onclick="searchProducts()">Search</button>
+</div>
+
+<div class="categories">
+    <button class="beauty" onclick="loadCategory('beauty')">Beauty</button>
+    <button class="fragrances" onclick="loadCategory('fragrances')">Fragrances</button>
+    <button class="furniture" onclick="loadCategory('furniture')">Furniture</button>
+    <button class="groceries" onclick="loadCategory('groceries')">Groceries</button>
+</div>
+
+<div id="products"></div>
+
+<script>
+
+function displayProducts(products)
+{
+    let output = "";
+
+    for(let i=0;i<products.length;i++)
+    {
+        output += `
+        <div class="product">
+            <img src="${products[i].thumbnail}">
+            <h3>${products[i].title}</h3>
+            <p class="price">$${products[i].price}</p>
+        </div>
+        `;
+    }
+
+    document.getElementById("products").innerHTML = output;
+}
+
+fetch("https://dummyjson.com/products")
+.then(res => res.json())
+.then(data => displayProducts(data.products));
+
+function searchProducts()
+{
+    let text = document.getElementById("search").value;
+
+    fetch("https://dummyjson.com/products/search?q=" + text)
+    .then(res => res.json())
+    .then(data => displayProducts(data.products));
+}
+
+function loadCategory(category)
+{
+    fetch("https://dummyjson.com/products/category/" + category)
+    .then(res => res.json())
+    .then(data => displayProducts(data.products));
+}
+
+</script>
+
+</body>
+</html>
